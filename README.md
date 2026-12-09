@@ -18,6 +18,111 @@ The files are mirror-task artifacts rather than a duplicate copy of either repos
 | `J2/` | `sample-agentic-platform` | Judge and test the AI-written MCP security solution |
 | `REFLECTION/` | Both/evidence-based review | Five-line learning reflection |
 
+## Overall flow
+
+```text
+Developer or coding task
+        ↓
+Choose the target repository and modification folder
+        ↓
+E1: add dependency fields and reconciliation behavior
+        ↓
+D2: add quality gates and repository rules
+        ↓
+E6: add and secure the billing MCP tool
+        ↓
+J1: verify dependency graph behavior and AI reasoning
+        ↓
+J2: verify MCP security behavior and AI reasoning
+        ↓
+REFLECTION: summarize what was learned from evidence
+```
+
+### E1 flow
+
+```text
+Create task with depends_on
+        ↓
+Orchestration reconciler receives task state changes
+        ↓
+Load orchestration and predecessor statuses
+        ↓
+Only terminal-success predecessors release blocked children
+        ↓
+Use conditional writes and idempotency before starting a child
+        ↓
+Apply the concurrency budget
+```
+
+### D2 flow
+
+```text
+Code change
+        ↓
+make lint
+        ↓
+make typecheck
+        ↓
+make test
+        ↓
+make security
+        ↓
+make sast
+        ↓
+make deps
+        ↓
+make ci combines the quality gates
+```
+
+### E6 flow
+
+```text
+Agent receives an invoice request
+        ↓
+Agent calls get_invoice(invoice_id)
+        ↓
+FastMCP validates and executes the tool
+        ↓
+Request context supplies the caller identity and JWT
+        ↓
+Billing API receives only a read-only authenticated request
+        ↓
+Tool verifies invoice ownership
+        ↓
+Agent receives only safe invoice fields
+```
+
+### J1 flow
+
+```text
+AI proposes minute-by-minute polling and COMPLETED-only dependencies
+        ↓
+Judge the event, success, locking, and concurrency requirements
+        ↓
+Keep: depends_on and all-predecessors checks
+        ↓
+Change: DynamoDB Streams, stricter success, conditional writes,
+        replay safety, and concurrency control
+        ↓
+Run the three judge scenarios
+```
+
+### J2 flow
+
+```text
+AI returns model-controlled billing tool code
+        ↓
+Untrusted invoice ID reaches URL handling
+        ↓
+Reject traversal or malformed model input
+        ↓
+Reject shared admin credentials and database token storage
+        ↓
+Reject full-header and sensitive log output
+        ↓
+Require caller JWT, ownership authorization, and safe response fields
+```
+
 ## E1 — Task dependencies
 
 `E1/` adds dependency support to the autonomous coding platform.
